@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Container from "../../../components/common/Container";
 import Image from "next/image";
 import FullContainer from "../../common/FullContainer";
+import Button from "../../common/Button";
 
 const Hero = () => {
     const words = ["SEO Agencies", "Bloggers", "Marketers", "Publishers"];
@@ -42,24 +43,42 @@ const Hero = () => {
     }, [displayedText, isDeleting, currentWordIndex, words]);
 
     return (
-        <FullContainer className="bg-black relative pt-32">
-            <Image src="/st-images/background-image.jpg" alt="link binding" width={2000} height={2000} className="w-full h-full object-cover absolute top-0 left-0   " />
+        <FullContainer className="bg-gray-200 to-white relative pt-32 min-h-screen">
             <Container className="relative z-10">
                 <div className="">
-                    <div className="flex flex-col items-center justify-between gap-10 pt-20">
+                    <div className="flex flex-col items-center justify-center gap-12 pt-20 pb-16">
                         {/* Text Section */}
-                        <div className="text-center">
-                            <h1 className="text-3xl sm:text-4xl tracking-wide text-white text-center">
+                        <div className="text-center space-y-6">
+                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight  text-center leading-tight">
                                 All-In-One Link Building Software for <br />
-                                <span className="">
+                                <span className="text-secondary bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm inline-block mt-4">
                                     {displayedText}
-                                    <span>|</span>
+                                    <span className="animate-pulse">|</span>
                                 </span>
                             </h1>
+                            <p className="text-xl max-w-2xl mx-auto leading-relaxed">
+                                Streamline your outreach campaigns and build high-quality backlinks with our powerful automation platform
+                            </p>
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
+                                <Button
+                                    variant="primary"
+                                    size="lg"
+                                    href="/signup"
+                                >
+                                    Start Free Trial
+                                </Button>
+                                <Button
+                                    variant="secondary"
+                                    size="lg"
+                                    href="/demo"
+                                >
+                                    Watch Demo
+                                </Button>
+                            </div>
                         </div>
                         {/* Image Section */}
-                        <div className="w-full ">
-                            <Image src="/st-images/pb-homepage-v3-short-playbtn-kr.jpg" alt="link binding" width={2000} height={2000} className="w-full h-full object-cover" />
+                        <div className="w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl bg-white/10 backdrop-blur-sm border border-white/20">
+                            <Image src="/st-images/homesecreeenshort.png" alt="link binding" width={2000} height={2000} className="w-full h-full object-cover" />
                         </div>
                     </div>
                 </div>

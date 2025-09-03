@@ -141,14 +141,14 @@ const testimonialsC = [
 
 function TestimonialCard({ t }) {
   return (
-    <div className="transition-all duration-300">
-      <div className="border bg-[#eef7e6] border-[#eef7e6] p-8 mb-8 relative">
-        <p className="text-gray-600 text-[16px] leading-relaxed ">
-          “{t.quote}”
+    <div className="transition-all duration-300 hover:transform hover:scale-105">
+      <div className="border bg-primary/5 border-primary/10 p-8 mb-8 relative rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+        <p className="text-secondary text-[16px] leading-relaxed font-medium">
+          "{t.quote}"
         </p>
         {/* Speech Bubble Tail */}
         <div
-          className={`absolute -bottom-3 left-6 border-[#eef7e6] bg-[#eef7e6]  transform rotate-45 w-8 h-8 `}
+          className={`absolute -bottom-3 left-6 border-primary/10 bg-primary/5 transform rotate-45 w-8 h-8 `}
         ></div>
        
 
@@ -160,12 +160,12 @@ function TestimonialCard({ t }) {
             alt={t.author}
             width={1000}
             height={1000}
-            className="w-15 h-15 rounded-full object-cover"
+            className="w-15 h-15 rounded-full object-cover border-2 border-primary/20"
           />
         </div>
         <div>
-          <p className="text-[15px] font-semibold text-gray-800">{t.author}</p>
-          <p className="text-[13px] text-gray-500">{t.role}</p>
+          <p className="text-[15px] font-semibold text-secondary">{t.author}</p>
+          <p className="text-[13px] text-primary font-medium">{t.role}</p>
         </div>
       </div>
     </div>
@@ -213,7 +213,7 @@ const LogoGrid = () => {
   return (
     <div className="">
         <div className="my-12">
-          <h3 className="text-gray-800 text-[24px] text-center">As seen in</h3>
+          <h3 className="text-secondary text-[28px] font-semibold text-center">As seen in</h3>
         </div>
           <div className="">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-x-2">
@@ -241,12 +241,12 @@ const Testimonial = () => {
         <LogoGrid />    
 
         {/* Heading */}
-        <div className="text-center max-w-3xl mx-auto my-16">
-          <h2 className="text-[26px]  text-gray-700">
+        <div className="text-center max-w-4xl mx-auto my-20">
+          <h2 className="text-3xl lg:text-4xl font-bold text-secondary mb-4">
             Trusted by thousands of happy users worldwide
           </h2>
-          <p className="text-[20px] text-neutral-400">
-            But don’t take our word for it. Here’s what industry thought leaders
+          <p className="text-xl text-gray-600 leading-relaxed">
+            But don't take our word for it. Here's what industry thought leaders
             have to say…
           </p>
         </div>

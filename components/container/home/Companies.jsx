@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import Container from "../../common/Container";
 import Image from "next/image";
 import LogoGrid from "./LogoGrid";
+import Button from "../../common/Button";
 
 const features = [
   {
@@ -14,7 +14,7 @@ const features = [
       "Unlike many outreach platforms that are clunky and confusing, Pitchbox is a breeze to use.",
     author: "Brian Dean, @Backlinko",
     learnMore: "LEARN MORE",
-    imgSrc: "/st-images/feature-1.jpg",
+    imgSrc: "/st-images/feature1.png",
     imagePosition: "right",
     authSrc: "/st-images/Brian-Dean.jpg",
   },
@@ -26,7 +26,7 @@ const features = [
       "Pitchbox is a beast of a machine! The automated follow-ups work better than anything I've ever seen.",
     author: "Bill Sebald, Greenlane",
     learnMore: "LEARN MORE",
-    imgSrc: "/st-images/feature-2.jpg",
+    imgSrc: "/st-images/feature2.png",
     authSrc: "/st-images/Bill-Sebald.jpg",
     imagePosition: "left",
   },
@@ -38,7 +38,7 @@ const features = [
       "If you do outreach and haven't checked out Pitchbox, you're doing yourself a disservice. Smart product!",
     author: "Eppie Vojt, Red Ventures",
     learnMore: "LEARN MORE",
-    imgSrc: "/st-images/feature-3.jpg",
+    imgSrc: "/st-images/feature3.png",
     authSrc: "/st-images/Eppie-Vojt.jpg",
     imagePosition: "right",
   },
@@ -46,7 +46,7 @@ const features = [
 
 const FeatureSection = () => {
   return (
-    <Container className="pt-24 lg:pt-32 ">
+    <Container className="py-24 lg:pt-32 ">
       <div className="">
         <div className="space-y-24">
           {features.map((feature, index) => (
@@ -60,7 +60,7 @@ const FeatureSection = () => {
                   feature.imagePosition === "left" ? "md:order-2" : ""
                 }`}
               >
-                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-secondary leading-tight">
                   {feature.title}
                 </h2>
 
@@ -68,24 +68,20 @@ const FeatureSection = () => {
                   {feature.description}
                 </p>
 
-                <a href="#" className="group inline-block relative">
-                  <div
-                    className="flex gap-2 items-center after:content-[''] after:absolute after:left-0 after:-bottom-0 
-                    after:h-[1px] after:w-0 after:bg-[#1198EB] after:transition-all after:duration-300 group-hover:after:w-full"
-                  >
-                    <p className="text-[#1198EB] font-semibold text-sm sm:text-base">
-                      {feature.learnMore}
-                    </p>
-                    <ArrowRight className="h-4 w-4 text-[#1198EB]" />
-                  </div>
-                </a>
+                <Button
+                  variant="link"
+                  href="#"
+                  className="font-semibold text-sm sm:text-base"
+                >
+                  {feature.learnMore}
+                </Button>
 
                 {/* Testimonial */}
-                <div className="pt-6 border-t border-gray-100">
-                  <div className="flex items-start space-x-4">
+                <div className="pt-6 border-t border-primary/20">
+                  <div className="flex items-start space-x-4 bg-gray-50 p-4 rounded-lg">
                     <div className="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0">
                       <Image
-                        className="h-full w-full object-cover rounded-full"
+                        className="h-full w-full object-cover rounded-full border-2 border-primary/20"
                         src={feature.authSrc}
                         alt={feature.author}
                         width={1000}
@@ -93,10 +89,10 @@ const FeatureSection = () => {
                       />
                     </div>
                     <div className="flex-1">
-                      <blockquote className="text-sm sm:text-base text-gray-700">
+                      <blockquote className="text-sm sm:text-base text-secondary font-medium">
                         "{feature.testimonial}"
                       </blockquote>
-                      <cite className="text-sm sm:text-base text-gray-700 italic">
+                      <cite className="text-sm sm:text-base text-primary font-semibold">
                         — {feature.author}
                       </cite>
                     </div>
@@ -133,7 +129,7 @@ const Companies = () => {
     <>
       <div>
         <div className="my-12 ">
-          <h3 className="text-gray-800 text-[24px] text-center ">
+          <h3 className="text-secondary text-[28px] font-semibold text-center ">
             Helping the very best brands, publishers, and agencies promote their
             content.
           </h3>

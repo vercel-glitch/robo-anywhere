@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Container from "./Container";
+import Button from "./Button";
 
 const Block = ({ title, desc, bgColor, btn, btnText,link }) => {
   return (
@@ -18,12 +19,14 @@ const Block = ({ title, desc, bgColor, btn, btnText,link }) => {
             </p>
 
             {btn ? (
-              <Link
-                className="border uppercase px-8 sm:px-10 md:px-14 py-3 sm:py-4 md:py-5 font-bold tracking-widest transition-colors duration-300 text-sm md:text-[14px] bg-white border-[#1198EB] text-[#1198EB] hover:border-white hover:text-white hover:bg-[#1198EB]"
+              <Button
+                variant="secondary"
+                size="lg"
                 href={link}
+                className="uppercase tracking-widest font-bold bg-white text-primary hover:bg-primary hover:text-white border-primary hover:border-white px-8 sm:px-10 md:px-14 py-3 sm:py-4 md:py-5"
               >
                 {btnText}
-              </Link>
+              </Button>
             ) : (
               ""
             )}

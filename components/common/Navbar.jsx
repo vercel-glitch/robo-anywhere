@@ -6,6 +6,7 @@ import Container from "./Container";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import Image from "next/image";
+import Button from "./Button";
 
 const navbarMenuItems = [
   { label: "Overview", href: "/product" },
@@ -196,10 +197,10 @@ const Navbar = () => {
 
   return (
     <div
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300  ${
+      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
         isSticky || isTransparentPage
-          ? "bg-white border-b border-gray-200"
-          : "bg-transparent"
+          ? "bg-white  border-b border-gray-200"
+          : "bg-blur bg-white/40"
       }`}
     >
       <Container className="">
@@ -210,7 +211,7 @@ const Navbar = () => {
               <Image
                 width={200}
                 height={40}
-                src="/logo-image.jpg"
+                src="/st-images/logo.png"
                 alt="Logo"
                 className="object-cover"
                 priority
@@ -237,8 +238,8 @@ const Navbar = () => {
                     <button
                       className={`flex text-[14px] mt-1 font-medium items-center space-x-1 hover:text-blue-400 transition-colors duration-200 py-2 cursor-pointer ${
                         isSticky || isTransparentPage
-                          ? "text-gray-800"
-                          : "text-white"
+                          ? "text-secondary"
+                          : ""
                       }`}
                     >
                       <span>{item.label}</span>
@@ -253,8 +254,8 @@ const Navbar = () => {
                     <Link
                       className={`items-center text-[14px] font-medium transition-colors duration-200 py-2 cursor-pointer ${
                         isSticky || isTransparentPage
-                          ? "text-gray-800 hover:text-blue-500"
-                          : "text-white hover:text-blue-400"
+                          ? "text-secondary hover:text-blue-500"
+                          : "text-secondary hover:text-blue-400"
                       }`}
                       href={item.href}
                     >
@@ -375,26 +376,22 @@ const Navbar = () => {
 
             {/* buttons */}
             <div className="flex items-center space-x-3">
-              <Link
-                className={`border uppercase px-4 py-2 font-medium transition-colors duration-200 text-[14px] rounded ${
-                  isSticky || isTransparentPage
-                    ? "border-[#1198EB] text-gray-800 hover:bg-[#1198EB] hover:text-white"
-                    : "border-white text-white hover:bg-[#1198EB]"
-                }`}
+              <Button
+                variant="secondary"
+                size="md"
                 href="/signup"
+                className="uppercase"
               >
                 try for free
-              </Link>
-              <Link
-                className={`px-4 py-2 uppercase border border-white text-[14px] text-white bg-[#1198EB] hover:border-[#1198EB] hover:bg-white transition-colors rounded ${
-                  isSticky || isTransparentPage
-                    ? "hover:text-gray-800"
-                    : "hover:text-[#1198EB]"
-                }`}
+              </Button>
+              <Button
+                variant="primary"
+                size="md"
                 href="/demo"
+                className="uppercase"
               >
                 book a demo
-              </Link>
+              </Button>
             </div>
           </div>
 
@@ -550,20 +547,24 @@ const Navbar = () => {
               ))}
 
               <div className="space-y-3">
-                <Link
-                  className="block px-4 py-3 font-medium uppercase bg-gray-950 text-white  hover:bg-[#1198EB] transition-colors"
-                  onClick={closeMobileMenu}
+                <Button
+                  variant="mobile"
+                  size="md"
                   href="/trial"
+                  onClick={closeMobileMenu}
+                  className="block px-4 py-3 font-medium uppercase"
                 >
                   try for free
-                </Link>
-                <Link
-                  className="block px-4 py-3 font-medium uppercase bg-gray-950 text-white  hover:bg-[#1198EB] transition-colors"
-                  onClick={closeMobileMenu}
+                </Button>
+                <Button
+                  variant="mobile"
+                  size="md"
                   href="/demo"
+                  onClick={closeMobileMenu}
+                  className="block px-4 py-3 font-medium uppercase"
                 >
                   book a demo
-                </Link>
+                </Button>
               </div>
             </div>
           </div>
@@ -573,12 +574,12 @@ const Navbar = () => {
       {/* Scroll to top button */}
       {isSticky && (
         <div className="fixed bottom-8 right-8 transition-all z-40">
-          <button
-            className="bg-gray-600 hover:bg-gray-700 text-white p-3 rounded-full shadow-lg transition-all duration-200"
+          <Button
+            variant="scroll"
+            size="icon"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          >
-            <ChevronUp className="h-5 w-5" strokeWidth="3" />
-          </button>
+            icon={ChevronUp}
+          />
         </div>
       )}
     </div>

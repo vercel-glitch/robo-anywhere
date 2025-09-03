@@ -27,13 +27,13 @@ export default function Home() {
       <FiveStar />
       <Testimonial />
       <BlueBlock
-        bgColor="bg-[#1198EB]"
+        bgColor="bg-gradient-to-r from-secondary to-secondary-light"
         btn={true}
         btnText="try for free"
         link="/signup"
         title="Outsmart Your Competition, Find Better Prospects, and Build More Links With Pitchbox"
         desc="See how Pitchbox can save you hundreds of
-hours building and managing link building."
+        hours building and managing link building."
       />
       <Footer />
     </div>

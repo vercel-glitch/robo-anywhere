@@ -104,7 +104,7 @@ const FooterSection = () => {
                   <Image
                     width={200}
                     height={40}
-                    src="/logo-image.jpg"
+                    src="/st-images/logo.png"
                     alt="Logo"
                     className="object-cover"
                     priority

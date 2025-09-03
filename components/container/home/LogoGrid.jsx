@@ -22,16 +22,18 @@ const LogoGrid = () => {
   return (
     <Container className="">
       <div className="">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-x-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 py-8">
           {logos.map((logo) => (
-            <div key={logo.id} className="h-25">
-              <Image
-                className="h-full w-full object-contain"
+            <div className="border-primary border-l-4 rounded-lg">
+            <div key={logo.id} className="h-20 flex items-center justify-center p-4 bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105 border border-gray-100">
+              <Image 
+                className="h-full w-full object-contain filter  grayscale hover:grayscale-0 transition-all duration-300"
                 src={logo.imgSrc}
                 alt={logo.title}
                 width={1000}
                 height={1000}
               />
+            </div>
             </div>
           ))}
         </div>
